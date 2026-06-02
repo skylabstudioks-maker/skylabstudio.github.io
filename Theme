@@ -1,0 +1,1700 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='utf-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:view.title.escape/></title>
+
+  <b:skin><![CDATA[
+    /* --- CSS Reset & Core Elements --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'poppins';
+      background-color: #32BAEC;
+      color: #333333;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: #ffffff; text-decoration: none; }
+    a:hover { color: #003366; }
+
+    /* --- PowerPoint Page Fade Out Wrapper Structure --- */
+    .page-fade-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #f4f7f6;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+    }
+    body.page-fading-out .page-fade-overlay {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* --- Sticky Advanced Header Framework --- */
+    .site-header {
+      background-color: #8CDAF2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-placeholder {
+      width: 45px;
+      height: 45px;
+      background-color: #002855;
+      color: #ffffff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.3rem;
+    }
+
+    .brand-text h1 { font-size: 1.35rem; color: #002855; font-weight: 700; }
+    .brand-text p { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .nav-container { display: flex; align-items: center; }
+    .main-nav { display: flex; list-style: none; align-items: center; }
+    .nav-item { position: relative; }
+    .nav-link { display: block; padding: 10px 16px; color: #334155; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .nav-link:hover { color: #0056b3; }
+
+    .dropdown-panel {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #ffffff;
+      min-width: 280px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      padding: 12px 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover .dropdown-panel { opacity: 1; visibility: visible; top: 110%; }
+
+    .dropdown-row { display: flex; align-items: center; padding: 10px 18px; gap: 14px; color: #334155; transition: background 0.15s; }
+    .dropdown-row:hover { background-color: #f8fafc; color: #0056b3; text-decoration: none; }
+    .dropdown-img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 2px solid #0056b3; padding: 2px; background-color: #ffffff; flex-shrink: 0; }
+    .dropdown-text-box { display: flex; flex-direction: column; }
+    .dropdown-title { font-weight: 600; font-size: 0.9rem; }
+    .dropdown-desc { font-size: 0.75rem; color: #64748b; }
+
+    .header-tools { display: flex; align-items: center; gap: 15px; }
+    .search-wrapper { position: relative; }
+    .search-input { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 20px; font-size: 0.85rem; outline: none; width: 160px; transition: width 0.3s; }
+    .search-input:focus { width: 220px; border-color: #0056b3; }
+
+    .hamburger-btn { background: none; border: none; font-size: 1.4rem; color: #002855; cursor: pointer; padding: 5px; }
+
+    .slide-sidebar {
+      position: fixed;
+      top: 0; right: -320px; width: 300px; height: 100%;
+      background-color: #002855; color: #ffffff;
+      box-shadow: -5px 0 25px rgba(0,0,0,0.15); z-index: 6000;
+      padding: 30px; transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .slide-sidebar.active { right: 0; }
+    .close-sidebar-btn { background: none; border: none; color: #ffffff; font-size: 1.5rem; float: right; cursor: pointer; margin-bottom: 30px; }
+    .sidebar-menu-links { list-style: none; clear: both; margin-top: 40px; }
+    .sidebar-menu-links li a { display: block; color: #ffffff; padding: 12px 0; font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .sidebar-menu-links li a:hover { color: #b0c4de; }
+
+    .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 5999; display: none; }
+    .sidebar-overlay.active { display: block; }
+
+    /* --- Modern Hero Banner Section --- */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 65vh;
+      min-height: 400px;
+      margin-top: 76px;
+      background: linear-gradient(rgba(0, 40, 85, 0.75), rgba(0, 86, 179, 0.6)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+      background-size: cover;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      padding: 0 20px;
+    }
+    .hero-content { max-width: 800px; animation: heroFadeInUp 1s ease-out; }
+    .hero-welcome-notice { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; background-color: rgba(34, 197, 94, 0.9); padding: 6px 16px; border-radius: 50px; display: inline-block; margin-bottom: 20px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .hero-title { font-size: 3.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 15px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+    .hero-subtitle { font-size: 1.25rem; color: #e2e8f0; margin-bottom: 35px; font-weight: 400; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2); }
+    .hero-action-btn { background-color: #22c55e; color: #ffffff; border: none; padding: 16px 40px; font-size: 1.1rem; font-weight: 700; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 15px rgba(34, 197, 94, 0.4); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .hero-action-btn:hover { background-color: #16a34a; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(34, 197, 94, 0.6); }
+
+    @keyframes heroFadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- Standard Grid Shell Containers --- */
+    .main-container {
+      max-width: 1250px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 30px;
+      padding: 0 20px;
+    }
+    body.is-homepage-view .main-container {
+      grid-template-columns: 1fr !important;
+    }
+    .content-area { min-width: 0; width: 100%; }
+
+    /* --- Slider Shell --- */
+    .slider-outer-container {
+      position: relative;
+      width: 100%;
+      padding: 0 55px;
+    }
+    .slider-wrapper { position: relative; overflow: hidden; width: 100%; border-radius: 24px; }
+    .slider-track { display: flex; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); width: 200%; }
+    .cards-grid-pane { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; width: 50%; flex-shrink: 0; padding: 10px 5px; }
+    
+    /* --- Premium Structural Post Cards --- */
+    .post-card { 
+      background: #ffffff; 
+      border-radius: 24px; 
+      overflow: hidden; 
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06); 
+      display: flex; 
+      flex-direction: column; 
+      transition: all 0.3s ease;
+      border: 3px solid #00e5ff;
+      position: relative;
+    }
+    .post-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,229,255,0.25); }
+    
+    /* Image Thumbnail Area with Zoom Hover */
+    .card-thumb-wrapper {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background-color: #00e5ff;
+    }
+    .card-thumbnail { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover;
+      transition: transform 0.4s ease-in-out;
+    }
+    .post-card:hover .card-thumbnail {
+      transform: scale(1.1);
+    }
+
+    /* Content Area Frame */
+    .card-info { 
+      padding: 25px 20px 20px 20px; 
+      display: flex; 
+      flex-direction: column; 
+      flex-grow: 1; 
+      background: #ffffff; 
+    }
+
+    /* Label Pill Placed inside text area above Title */
+    .content-label-badge {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      padding: 5px 14px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    /* Title Styling */
+    .post-title { font-size: 1.35rem; font-weight: 800; color: #002855; margin-bottom: 12px; line-height: 1.3; }
+    .post-title a { color: #002855; transition: color 0.2s; }
+    .post-title a:hover { color: #00e5ff; }
+    
+    .post-snippet {
+      font-size: 0.9rem;
+      color: #555555;
+      margin-bottom: 15px;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    /* Read More Anchor Link */
+    .read-more-btn { 
+      align-self: flex-start; 
+      color: #002855; 
+      font-size: 1rem; 
+      font-weight: 700; 
+      transition: color 0.2s;
+      margin-bottom: 10px;
+    }
+    .read-more-btn:hover { color: #00e5ff; }
+
+    /* Card Footer Bar Base */
+    .card-footer-bar {
+      background-color: #00e5ff;
+      color: #002855;
+      padding: 12px 15px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      margin-top: auto;
+    }
+
+    /* Slider Arrows Controls styling */
+    .corner-slide-btn { 
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #002855; 
+      color: #ffffff; 
+      border: none; 
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.1rem; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer; 
+      transition: all 0.2s ease; 
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .corner-slide-btn:hover { background-color: #00e5ff; color: #002855; }
+    .corner-slide-btn:disabled { background-color: #cccccc; color: #888888; cursor: not-allowed; opacity: 0.5; }
+    
+    .btn-left-corner { left: 0; }
+    .btn-right-corner { right: 0; }
+    
+    .slider-counter-row { display: flex; justify-content: center; margin-top: 15px; margin-bottom: 15px; }
+    .page-indicator { font-weight: bold; color: #64748b; background: #e2e8f0; padding: 4px 14px; border-radius: 30px; font-size: 0.85rem; }
+
+    /* --- Post Article Shell --- */
+    .full-post-view { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.06); }
+    .full-post-view .post-title { font-size: 2.2rem; margin-bottom: 15px; }
+    .post-body { font-size: 1.1rem; line-height: 1.7; color: #334155; }
+
+    sidebar { min-width: 0; }
+    .widget-box { background: #ffffff; padding: 20px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.06); }
+    .widget-box h2 { font-size: 1.15rem; color: #002855; border-bottom: 2px solid #f4f7f6; padding-bottom: 8px; margin-bottom: 15px; }
+
+    /* --- NEW ADDITION: Resources and Features Grid Styles --- */
+    .resources-section {
+      margin-top: 60px;
+      margin-bottom: 40px;
+      padding: 0 55px;
+    }
+    .resources-heading {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #002855;
+      margin-bottom: 10px;
+      text-align: left;
+      position: relative;
+    }
+    .resources-subheading {
+      font-size: 1.1rem;
+      color: #64748b;
+      margin-bottom: 35px;
+      text-align: left;
+    }
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .resource-card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+      text-decoration: none !important;
+      border: 1px solid #e2e8f0;
+    }
+    /* Hover over card: background shifts color, drops a shadow, image is not affected */
+    .resource-card:hover {
+      background-color: #f0fdfa; /* Soft premium teal-white color change */
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 40, 85, 0.15);
+    }
+    .resource-img-wrapper {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+    }
+    .resource-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .resource-content {
+      padding: 25px 20px 60px 20px; /* Space left at bottom for arrow positioning */
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .resource-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #002855;
+      margin-bottom: 10px;
+      transition: color 0.3s ease;
+    }
+    .resource-desc {
+      font-size: 0.9rem;
+      color: #555555;
+      line-height: 1.4;
+    }
+    /* Interactive Bottom Right Arrow Mark */
+    .resource-arrow-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 38px;
+      height: 38px;
+      background-color: #002855;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    /* Arrow specific custom interaction: Card popup elevation effect */
+    .resource-arrow-btn:hover {
+      background-color: #00e5ff;
+      color: #002855;
+      transform: scale(1.25);
+    }
+    /* Raise card even more up when precision targeting the cursor over the arrow */
+    .resource-card:has(.resource-arrow-btn:hover) {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 229, 255, 0.2);
+    }
+
+    footer { 
+      background: #dddddd; 
+      color: #64748b; 
+      text-align: center; 
+      padding: 30px; 
+      margin-top: 50px; 
+      font-size: 0.9rem; 
+      border-top: 1px solid #e2e8f0;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Production Blueprint Footer Framework --- */
+    .footer-grid-shell {
+      max-width: 1250px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.2fr;
+      gap: 50px;
+      padding: 0 30px 40px 30px;
+    }
+    .footer-col h3 {
+      color: #00e5ff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+      border-bottom: 2px solid rgba(0, 229, 255, 0.1);
+      padding-bottom: 10px;
+    }
+    .footer-brand-box { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .footer-logo-placeholder {
+      width: 36px;
+      height: 36px;
+      background-color: #00e5ff;
+      color: #001a35;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .footer-brand-text h4 { font-size: 1.2rem; color: #ffffff; font-weight: 700; margin: 0; }
+    .footer-brand-text p { font-size: 0.75rem; color: #00e5ff; text-transform: uppercase; letter-spacing: 0.5px; margin: 0; }
+    .footer-desc-text { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; margin-bottom: 25px; }
+    .footer-social-row { display: flex; gap: 12px; }
+    .social-token {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #94a3b8;
+      border-radius: 50px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .social-token:hover {
+      color: #00e5ff;
+      border-color: #00e5ff;
+      transform: scale(1.1);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+      background-color: rgba(0, 229, 255, 0.05);
+    }
+    .footer-nav-list { list-style: none; padding: 0; margin: 0; }
+    .footer-nav-list li { margin-bottom: 12px; }
+    .footer-nav-link {
+      display: inline-block;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s ease-in-out;
+    }
+    .footer-nav-link:hover {
+      color: #00e5ff;
+      transform: translateX(4px);
+    }
+    .footer-feedback-card {
+      background-color: #005b66;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 229, 255, 0.2);
+    }
+    .footer-feedback-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 229, 255, 0.3);
+      border-color: #00e5ff;
+    }
+    .card-prompt { color: #e2e8f0; font-size: 0.85rem; line-height: 1.5; margin-bottom: 15px; }
+    .card-textarea {
+      width: 100%;
+      height: 70px;
+      background-color: rgba(0, 26, 53, 0.6);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 10px;
+      color: #ffffff;
+      font-size: 0.85rem;
+      resize: none;
+      outline: none;
+      margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+    .card-textarea:focus { border-color: #00e5ff; }
+    .card-submit-btn {
+      width: 100%;
+      background-color: rgba(0, 26, 53, 0.9);
+      color: #00e5ff;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      padding: 10px 15px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+    .card-submit-btn:hover {
+      background-color: #001a35;
+      color: #ffffff;
+      border-color: #00e5ff;
+    }
+    .sub-footer-bar {
+      background-color: #001122;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 20px 30px;
+    }
+    .sub-footer-container {
+      max-width: 1250px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .copyright-txt { color: #64748b; font-size: 0.85rem; font-weight: 500; }
+    .back-to-top-btn {
+      background-color: rgba(255,255,255,0.05);
+      color: #94a3b8;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+    .back-to-top-btn:hover {
+      background-color: #00e5ff;
+      color: #001a35;
+    }
+
+    @media (max-width: 992px) {
+      .footer-grid-shell { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-col-full { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      .footer-grid-shell { grid-template-columns: 1fr; gap: 35px; }
+      .footer-col-full { grid-column: span 1; }
+      .sub-footer-container { flex-direction: column; gap: 15px; text-align: center; }
+    }
+
+
+
+
+
+
+
+
+    @media (max-width: 1100px) {
+      .cards-grid-pane { grid-template-columns: repeat(2, 1fr); }
+      .slider-track { width: 400%; }
+      .slider-track .cards-grid-pane { width: 25%; }
+      .resources-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 992px) {
+      .site-header { padding: 15px; }
+      .nav-container { display: none; }
+      .hero-title { font-size: 2.3rem; }
+      .hero-subtitle { font-size: 1.1rem; }
+    }
+    @media (max-width: 768px) {
+      .slider-outer-container { padding: 0; }
+      .corner-slide-btn { display: none; }
+      .cards-grid-pane { grid-template-columns: 1fr; }
+      .slider-track { width: 600%; }
+      .slider-track .cards-grid-pane { width: 16.666%; }
+      .hero-banner { height: 55vh; }
+      .resources-section { padding: 0 10px; }
+      .resources-grid { grid-template-columns: 1fr; }
+    }
+  ]]></b:skin>
+</head>
+
+<body expr:class='data:view.isHomepage ? &quot;is-homepage-view&quot; : &quot;&quot;'>
+
+  <div class='page-fade-overlay'/>
+
+  <header class='site-header'>
+    <div class='brand-box'>
+      <div class='brand-logo-placeholder'>+</div>
+      <div class='brand-text'>
+        <h1>MedBill Scenarios</h1>
+        <p>Learn. Bill. Earn</p>
+      </div>
+    </div>
+
+    <nav class='nav-container'>
+      <ul class='main-nav'>
+        <li class='nav-item'><a class='nav-link' href='/'>Home</a></li>
+        <li class='nav-item'>
+          <span class='nav-link'>RCM Basics &#9662;</span>
+          <div class='dropdown-panel'>
+            <a class='dropdown-row' href='#'>
+              <img alt='RCM' class='dropdown-img' src='https://placehold.co/100x100/002855/ffffff?text=RCM'/>
+              <div class='dropdown-text-box'>
+                <span class='dropdown-title'>Introduction to RCM</span>
+                <span class='dropdown-desc'>The core workflow of Revenue Cycle Management.</span>
+              </div>
+            </a>
+            <a class='dropdown-row' href='#'>
+              <img alt='Claims' class='dropdown-img' src='https://placehold.co/100x100/0056b3/ffffff?text=Claim'/>
+              <div class='dropdown-text-box'>
+                <span class='dropdown-title'>Claim Submissions</span>
+                <span class='dropdown-desc'>How claims are prepared and clean entries.</span>
+              </div>
+            </a>
+          </div>
+        </li>
+        <li class='nav-item'>
+          <span class='nav-link'>AR Scenarios &#9662;</span>
+          <div class='dropdown-panel'>
+            <a class='dropdown-row' href='#'>
+              <img alt='Denials' class='dropdown-img' src='https://placehold.co/100x100/22c55e/ffffff?text=Denial'/>
+              <div class='dropdown-text-box'>
+                <span class='dropdown-title'>Denial Management</span>
+                <span class='dropdown-desc'>Workflows to identify and overturn rejections.</span>
+              </div>
+            </a>
+          </div>
+        </li>
+        <li class='nav-item'>
+          <span class='nav-link'>Coding &#9662;</span>
+          <div class='dropdown-panel'>
+            <a class='dropdown-row' href='#'>
+              <img alt='ICD' class='dropdown-img' src='https://placehold.co/100x100/ef4444/ffffff?text=ICD10'/>
+              <div class='dropdown-text-box'>
+                <span class='dropdown-title'>ICD-10 Diagnostic</span>
+                <span class='dropdown-desc'>Deep dives into diagnostic codes frameworks.</span>
+              </div>
+            </a>
+            <a class='dropdown-row' href='#'>
+              <img alt='CPT' class='dropdown-img' src='https://placehold.co/100x100/eab308/ffffff?text=CPT'/>
+              <div class='dropdown-text-box'>
+                <span class='dropdown-title'>CPT Procedures</span>
+                <span class='dropdown-desc'>Documenting precise outpatient clinical treatments.</span>
+              </div>
+            </a>
+          </div>
+        </li>
+        <li class='nav-item'><a class='nav-link' href='#'>Help</a></li>
+      </ul>
+    </nav>
+
+    <div class='header-tools'>
+      <div class='search-wrapper'>
+        <form action='/search' method='get'>
+          <input class='search-input' name='q' placeholder='Search guidelines...' type='text'/>
+        </form>
+      </div>
+      <button class='hamburger-btn' id='openSidebarBtn' onclick='toggleSidebar(true)'>&#9776;</button>
+    </div>
+  </header>
+
+  <div class='sidebar-overlay' id='sidebarOverlay' onclick='toggleSidebar(false)'/>
+  <div class='slide-sidebar' id='hamburgerSidebar'>
+    <button class='close-sidebar-btn' onclick='toggleSidebar(false)'>&#215;</button>
+    <ul class='sidebar-menu-links'>
+      <li><a href='/'>Dashboard Home</a></li>
+      <li><a href='#'>Student Account Portal</a></li>
+      <li><a href='#'>Study Guides Library</a></li>
+      <li><a href='#'>Compliance Frameworks</a></li>
+      <li><a href='#'>Contact Instructor</a></li>
+    </ul>
+  </div>
+
+  <b:if cond='data:view.isHomepage'>
+    <section class='hero-banner'>
+      <div class='hero-content'>
+        <span class='hero-welcome-notice'>Welcome Student Portal</span>
+        <h2 class='hero-title'>Master Medical Administration &amp; Billing</h2>
+        <p class='hero-subtitle'>Access core workflows, ICD-10 regulatory updates, comprehensive compliance frameworks, and interactive curriculum modules instantly.</p>
+        <button class='hero-action-btn' onclick='executePageFadeOut()'>Let&#39;s Go</button>
+      </div>
+    </section>
+  </b:if>
+
+  <div class='main-container'>
+    <main class='content-area'>
+      <b:section id='main-blog-posts' maxwidgets='1' showaddelement='yes'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+            <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
+            <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+            <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+            <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
+            <b:widget-setting name='showAuthor'>true</b:widget-setting>
+            <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
+            <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+            <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
+            <b:widget-setting name='timestampLabel'>-</b:widget-setting>
+            <b:widget-setting name='reactionsLabel'/>
+            <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+            <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+            <b:widget-setting name='showLabels'>true</b:widget-setting>
+            <b:widget-setting name='showLocation'>false</b:widget-setting>
+            <b:widget-setting name='postLabelsLabel'/>
+            <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+            <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+            <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+            <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
+            <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+            <b:widget-setting name='showReactions'>false</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+            <b:if cond='data:view.isMultipleItems'>
+              
+              <div class='slider-outer-container'>
+                <button class='corner-slide-btn btn-left-corner' disabled='disabled' id='prevBtn' onclick='moveSlide(0)'>&#9664;</button>
+                <button class='corner-slide-btn btn-right-corner' id='nextBtn' onclick='moveSlide(1)'>&#9654;</button>
+
+                <div class='slider-wrapper'>
+                  <div class='slider-track' id='mainSliderTrack'>
+                    <div class='cards-grid-pane'>
+                      <b:loop index='i' values='data:posts' var='post'>
+                        <b:if cond='data:i &lt; 3'>
+                          <article class='post-card'>
+                            
+                            <div class='card-thumb-wrapper'>
+                              <b:if cond='data:post.featuredImage'>
+                                <img class='card-thumbnail' expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
+                              <b:else/>
+                                <div class='card-thumbnail' style='display:flex;align-items:center;justify-content:center;color:#aaa;background:#e2e8f0;font-size:0.8rem;font-weight:bold;'>NO PREVIEW</div>
+                              </b:if>
+                            </div>
+                            
+                            <div class='card-info'>
+                              <span class='content-label-badge'>
+                                <b:if cond='data:post.labels'>
+                                  <b:loop index='li' values='data:post.labels' var='label'>
+                                    <b:if cond='data:li == 0'><data:label.name/></b:if>
+                                  </b:loop>
+                                <b:else/>
+                                  Lesson
+                                </b:if>
+                              </span>
+                              
+                              <h2 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                              
+                              <div class='post-snippet'><data:post.snippet/></div>
+                              
+                              <a class='read-more-btn' expr:href='data:post.url'>Read Scenario &#8594;</a>
+                            </div>
+                            
+                            <div class='card-footer-bar'>
+                              MBS | <b:eval expr='data:post.date format &quot;MMM dd, yyyy&quot;'/>
+                            </div>
+                            
+                          </article>
+                        </b:if>
+                      </b:loop>
+                    </div>
+                    
+                    <div class='cards-grid-pane'>
+                      <b:loop index='i' values='data:posts' var='post'>
+                        <b:if cond='data:i &gt;= 3 &amp;&amp; data:i &lt; 6'>
+                          <article class='post-card'>
+                            
+                            <div class='card-thumb-wrapper'>
+                              <b:if cond='data:post.featuredImage'>
+                                <img class='card-thumbnail' expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
+                              <b:else/>
+                                <div class='card-thumbnail' style='display:flex;align-items:center;justify-content:center;color:#aaa;background:#e2e8f0;font-size:0.8rem;font-weight:bold;'>NO PREVIEW</div>
+                              </b:if>
+                            </div>
+                            
+                            <div class='card-info'>
+                              <span class='content-label-badge'>
+                                <b:if cond='data:post.labels'>
+                                  <b:loop index='li' values='data:post.labels' var='label'>
+                                    <b:if cond='data:li == 0'><data:label.name/></b:if>
+                                  </b:loop>
+                                <b:else/>
+                                  Lesson
+                                </b:if>
+                              </span>
+                              
+                              <h2 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                              <div class='post-snippet'><data:post.snippet/></div>
+                              <a class='read-more-btn' expr:href='data:post.url'>Read Scenario &#8594;</a>
+                            </div>
+                            
+                            <div class='card-footer-bar'>
+                              MBS | <b:eval expr='data:post.date format &quot;MMM dd, yyyy&quot;'/>
+                            </div>
+                            
+                          </article>
+                        </b:if>
+                      </b:loop>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class='slider-counter-row'>
+                <span class='page-indicator' id='pageInd'>Page 1 of 2</span>
+              </div>
+
+              <section class='resources-section'>
+                <h2 class='resources-heading'>Our Resources &amp; Features</h2>
+                <p class='resources-subheading'>Accelerate your administration expertise with specialized toolkits, complete billing workflows, and advanced documentation.</p>
+                
+                <div class='resources-grid'>
+                  
+                  <a class='resource-card' href='#YOUR_URL_HERE'>
+                    <div class='resource-img-wrapper'>
+                      <img alt='AR Scenarios' class='resource-img' src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&amp;w=500&amp;auto=format&amp;fit=crop'/>
+                    </div>
+                    <div class='resource-content'>
+                      <h3 class='resource-title'>AR Scenarios</h3>
+                      <p class='resource-desc'>Master actionable accounts receivable workflows to analyze outstanding claims and resolve complex reimbursement issues.</p>
+                    </div>
+                    <div class='resource-arrow-btn'>&#9654;</div>
+                  </a>
+
+                  <a class='resource-card' href='#YOUR_URL_HERE'>
+                    <div class='resource-img-wrapper'>
+                      <img alt='Software Navigation' class='resource-img' src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&amp;w=500&amp;auto=format&amp;fit=crop'/>
+                    </div>
+                    <div class='resource-content'>
+                      <h3 class='resource-title'>Software Navigation</h3>
+                      <p class='resource-desc'>Get step-by-step guidance on traversing premier medical billing portals, clearinghouse dashboards, and EHR systems.</p>
+                    </div>
+                    <div class='resource-arrow-btn'>&#9654;</div>
+                  </a>
+
+                  <a class='resource-card' href='#YOUR_URL_HERE'>
+                    <div class='resource-img-wrapper'>
+                      <img alt='Coding Guidelines' class='resource-img' src='https://images.unsplash.com/photo-1576091160621-2633005a3685?q=80&amp;w=500&amp;auto=format&amp;fit=crop'/>
+                    </div>
+                    <div class='resource-content'>
+                      <h3 class='resource-title'>Coding Guidelines</h3>
+                      <p class='resource-desc'>Stay perfectly compliant with diagnostic deep dives cross-referencing ICD-10-CM, CPT structure, and HCPCS levels.</p>
+                    </div>
+                    <div class='resource-arrow-btn'>&#9654;</div>
+                  </a>
+
+                  <a class='resource-card' href='#YOUR_URL_HERE'>
+                    <div class='resource-img-wrapper'>
+                      <img alt='RCM Guidelines' class='resource-img' src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&amp;w=500&amp;auto=format&amp;fit=crop'/>
+                    </div>
+                    <div class='resource-content'>
+                      <h3 class='resource-title'>RCM Guidelines</h3>
+                      <p class='resource-desc'>Study the complete lifespan of a healthcare claim from insurance verification down to structural payment posting.</p>
+                    </div>
+                    <div class='resource-arrow-btn'>&#9654;</div>
+                  </a>
+
+                  <a class='resource-card' href='#YOUR_URL_HERE'>
+                    <div class='resource-img-wrapper'>
+                      <img alt='Download Feature' class='resource-img' src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&amp;w=500&amp;auto=format&amp;fit=crop'/>
+                    </div>
+                    <div class='resource-content'>
+                      <h3 class='resource-title'>Download Feature</h3>
+                      <p class='resource-desc'>Instantly access downloadable denial management trackers, templates, appeal letter layouts, and premium cheat sheets.</p>
+                    </div>
+                    <div class='resource-arrow-btn'>&#9654;</div>
+                  </a>
+
+                  <a class='resource-card' href='#YOUR_URL_HERE'>
+                    <div class='resource-img-wrapper'>
+                      <img alt='AR Tutorials' class='resource-img' src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&amp;w=500&amp;auto=format&amp;fit=crop'/>
+                    </div>
+                    <div class='resource-content'>
+                      <h3 class='resource-title'>AR Tutorials</h3>
+                      <p class='resource-desc'>Comprehensive interactive walkthroughs mapping out effective scenarios on aging reports and insurance follow-ups.</p>
+                    </div>
+                    <div class='resource-arrow-btn'>&#9654;</div>
+                  </a>
+
+                  <a class='resource-card' href='#YOUR_URL_HERE'>
+                    <div class='resource-img-wrapper'>
+                      <img alt='Payment Training' class='resource-img' src='https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&amp;w=500&amp;auto=format&amp;fit=crop'/>
+                    </div>
+                    <div class='resource-content'>
+                      <h3 class='resource-title'>Payment Training</h3>
+                      <p class='resource-desc'>Understand advanced remittance balancing, ERA mapping, EOB analysis, and patient balance administration systems.</p>
+                    </div>
+                    <div class='resource-arrow-btn'>&#9654;</div>
+                  </a>
+
+                </div>
+              </section>
+
+              <script type='text/javascript'>
+                function moveSlide(paneIndex) {
+                  var track = document.getElementById(&#39;mainSliderTrack&#39;);
+                  var prevBtn = document.getElementById(&#39;prevBtn&#39;);
+                  var nextBtn = document.getElementById(&#39;nextBtn&#39;);
+                  var indicator = document.getElementById(&#39;pageInd&#39;);
+                  if (paneIndex === 1) { 
+                    track.style.transform = &#39;translateX(-50%)&#39;; 
+                    prevBtn.removeAttribute(&#39;disabled&#39;); 
+                    nextBtn.setAttribute(&#39;disabled&#39;, &#39;disabled&#39;); 
+                    indicator.innerHTML = &#39;Page 2 of 2&#39;; 
+                  } else { 
+                    track.style.transform = &#39;translateX(0%)&#39;; 
+                    prevBtn.setAttribute(&#39;disabled&#39;, &#39;disabled&#39;); 
+                    nextBtn.removeAttribute(&#39;disabled&#39;); 
+                    indicator.innerHTML = &#39;Page 1 of 2&#39;; 
+                  }
+                }
+              </script>
+            <b:else/>
+              <article class='full-post-view'>
+                <h1 class='post-title'><data:view.title/></h1>
+                <div class='post-body'><b:loop values='data:posts' var='post'><data:post.body/></b:loop></div>
+              </article>
+            </b:if>
+          </b:includable>
+          <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+          <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+          <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+          <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+          <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+          <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+          <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+          <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+          <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+          <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+          <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+          <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+          <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+          <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+          <b:includable id='commentsLinkIframe'>
+</b:includable>
+          <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+          <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+          <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+          <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+          <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'>
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+          <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+          <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+          <b:includable id='googlePlusShare'>
+</b:includable>
+          <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+          <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+          <b:includable id='iframeComments' var='post'>
+</b:includable>
+          <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+          <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+          <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+          <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+          <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+          <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+          <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+          <b:includable id='postBody' var='post'>
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+          <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+          <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+          <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+          <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+          <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+          <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+          <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+          <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+          <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+          <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+          <b:includable id='postMetadataJSONImage'>
+  &quot;image&quot;: {
+    &quot;@type&quot;: &quot;ImageObject&quot;,
+    <b:if cond='data:post.featuredImage.isResizable'>
+    &quot;url&quot;: &quot;<b:eval expr='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)'/>&quot;,
+    &quot;height&quot;: 630,
+    &quot;width&quot;: 1200
+    <b:else/>
+    &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/&quot;,
+    &quot;height&quot;: 348,
+    &quot;width&quot;: 1200
+    </b:if>
+  },
+</b:includable>
+          <b:includable id='postMetadataJSONPublisher'>
+ &quot;publisher&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Blogger&quot;,
+    &quot;logo&quot;: {
+      &quot;@type&quot;: &quot;ImageObject&quot;,
+      &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/h60/&quot;,
+      &quot;width&quot;: 206,
+      &quot;height&quot;: 60
+    }
+  },
+</b:includable>
+          <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+          <b:includable id='postReactions'>
+</b:includable>
+          <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+          <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+          <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+          <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+          <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+          <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+          <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+          <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+          <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+          <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+          <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+          <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+          <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+        </b:widget>
+      </b:section>
+    </main>
+
+    <b:if cond='!data:view.isHomepage'>
+      <sidebar>
+        <b:section id='sidebar-widgets' showaddelement='yes'/>
+      </sidebar>
+    </b:if>
+  </div>
+
+  <footer style='background-color: #001a35; color: #ffffff; font-family: &quot;Segoe UI&quot;, Roboto, sans-serif; padding: 60px 0 0 0; border-top: 3px solid #00e5ff; margin-top: 50px;'>
+    
+    <div class='footer-grid-shell'>
+      
+      <div class='footer-col'>
+        <h3>MediBilling Core</h3>
+        <div class='footer-brand-box'>
+          <div class='footer-logo-placeholder'>+</div>
+          <div class='footer-brand-text'>
+            <h4>Administration Academy</h4>
+            <p>Compliance Frameworks</p>
+          </div>
+        </div>
+        <p class='footer-desc-text'>
+          A specialized education hub built to provide transparent, clean, and actionable workflows for complex medical billing frameworks.
+        </p>
+        <div class='footer-social-row'>
+          <a class='social-token' href='#' title='Facebook'>f</a>
+          <a class='social-token' href='#' title='LinkedIn'>in</a>
+          <a class='social-token' href='#' title='X (Twitter)'>X</a>
+          <a class='social-token' href='#' title='YouTube'>yt</a>
+        </div>
+      </div>
+
+      <div class='footer-col'>
+        <h3>Quick Navigation</h3>
+        <ul class='footer-nav-list'>
+          <li><a class='footer-nav-link' href='#'>&#187; Accounts Receivable Scenarios</a></li>
+          <li><a class='footer-nav-link' href='#'>&#187; Medical Coding Guidelines</a></li>
+          <li><a class='footer-nav-link' href='#'>&#187; Revenue Cycle Management</a></li>
+          <li><a class='footer-nav-link' href='#'>&#187; Software Navigation Modules</a></li>
+        </ul>
+      </div>
+
+      <div class='footer-col footer-col-full'>
+        <h3>Share Your Thoughts</h3>
+        <div class='footer-feedback-card'>
+          <p class='card-prompt'>
+            Have a question about a billing scenario or feedback on our resources? Drop us a quick message below!
+          </p>
+          <form action='/contact' method='post'>
+            <textarea class='card-textarea' placeholder='Enter your message or feedback...' required='required'/>
+            <button class='card-submit-btn' type='submit'>
+              <span>Connect With Us</span>
+              <span>&#9654;</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <div class='sub-footer-bar'>
+      <div class='sub-footer-container'>
+        <div class='copyright-txt'>
+          &#169; 2026 Medical Billing Scenario. All Rights Reserved.
+        </div>
+        <a class='back-to-top-btn' href='#' onclick='window.scrollTo({top: 0, behavior: &quot;smooth&quot;}); return false;' title='Back to Top'>
+          &#9650;
+        </a>
+      </div>
+    </div>
+
+  </footer>
+
+  <script type='text/javascript'>
+    function toggleSidebar(open) {
+      var sidebar = document.getElementById(&#39;hamburgerSidebar&#39;);
+      var overlay = document.getElementById(&#39;sidebarOverlay&#39;);
+      if (open) {
+        sidebar.classList.add(&#39;active&#39;);
+        overlay.classList.add(&#39;active&#39;);
+      } else {
+        sidebar.classList.remove(&#39;active&#39;);
+        overlay.classList.remove(&#39;active&#39;);
+      }
+    }
+
+    function executePageFadeOut() {
+      document.body.classList.add(&#39;page-fading-out&#39;);
+      var targetUrl = &#39;#&#39;; 
+      setTimeout(function() {
+        window.location.href = targetUrl;
+      }, 800);
+    }
+  </script>
+</body>
+</html>
